@@ -1,0 +1,8 @@
+services:
+  frontend:
+    image: bachirc934/gestion-smartphones-frontend:v4
+    container_name: frontend
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_URL=http://192.168.1.33:5000/api/smartphones  # IP du backend (dbserver)

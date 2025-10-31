@@ -1,0 +1,26 @@
+services:
+  backend:
+    image: bachirc934/gestion-smartphones-backend:v4
+    container_name: backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/smartphoneDB
+      - DELETE_CODE=123
+    depends_on:
+      - mongo
+    networks:
+      - app_net
+
+  mongo:
+    image: mongo
+    container_name: mongo
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app_net
+
+networks:
+  app_net:
+volumes:
+  mongo_data:
